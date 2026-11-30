@@ -1,0 +1,328 @@
+/* =========================================================
+Bizu Express - estilo da página de contato
+Autônomo: não depende do Bootstrap.
+   ========================================================= */
+
+:root {
+    --verde: #212b26;
+    --verde-escuro: #212b26;
+    --verde-claro: #212b26;
+    --texto: #1f2933;
+    --texto-suave: #6b7785;
+    --fundo: #f4f7f5;
+    --branco: #ffffff;
+    --borda: #dde5e0;
+    --raio: 14px;
+    --sombra: 0 8px 24px rgba(20, 60, 40, 0.08);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--texto);
+    background: var(--fundo);
+}
+
+h2, h3, h5 {
+    margin: 0 0 1rem;
+    line-height: 1.25;
+}
+
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.4rem; }
+h5 { font-size: 1.05rem; color: var(--verde-escuro); }
+
+p { margin: 0 0 0.75rem; }
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--borda);
+    margin: 1.25rem 0;
+}
+
+/* ---------- Utilitários (nomes usados no HTML) ---------- */
+.site-container,
+.container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.my-5 { margin-top: 2.5rem; margin-bottom: 2.5rem; }
+.mb-5 { margin-bottom: 2.5rem; }
+.mb-4 { margin-bottom: 1.5rem; }
+.mb-3 { margin-bottom: 1rem; }
+.me-2 { margin-right: 0.5rem; }
+.p-4  { padding: 1.75rem; }
+.fw-bold { font-weight: 700; }
+.text-center { text-align: center; }
+.w-100 { width: 100%; }
+
+/* ---------- Grade ---------- */
+.row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .row { grid-template-columns: 7fr 5fr; }
+}
+
+/* ---------- Cabeçalho ---------- */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--verde);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.header__content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    flex-wrap: wrap;
+}
+
+.header__logo {
+    color: var(--branco);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+}
+
+.header__nav {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.header__link {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+}
+
+.header__link:hover,
+.header__link--active {
+    background: rgba(255, 255, 255, 0.18);
+    color: var(--branco);
+}
+
+.header__toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: var(--branco);
+    font-size: 1.5rem;
+    line-height: 1;
+    padding: 0.25rem 0.65rem;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+@media (max-width: 720px) {
+    .header__toggle { display: block; }
+
+    .header__nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding-bottom: 0.75rem;
+}
+
+  /* classe que o JS pode adicionar ao abrir o menu */
+    .header__nav.is-open,
+    .header__nav.open,
+    .header__nav.show {
+    display: flex;
+}
+}
+
+/* ---------- Cartões de contato ---------- */
+.contact-card {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.bg-light { background: var(--branco); }
+.bg-white { background: var(--branco); }
+
+.contact-card h2 {
+    position: relative;
+    padding-bottom: 0.6rem;
+}
+
+.contact-card h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 48px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--verde);
+}
+
+/* ---------- Formulário ---------- */
+.form-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.form-control {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    font: inherit;
+    color: var(--texto);
+    background: #fbfdfc;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.form-control::placeholder { color: #9aa5b1; }
+
+.form-control:focus {
+    outline: none;
+    background: var(--branco);
+    border-color: var(--verde);
+    box-shadow: 0 0 0 4px rgba(25, 135, 84, 0.15);
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 130px;
+}
+
+/* ---------- Botões ---------- */
+.btn {
+    display: inline-block;
+    padding: 0.7rem 1.2rem;
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-success {
+    background: var(--verde);
+    color: var(--branco);
+    box-shadow: 0 4px 12px rgba(25, 135, 84, 0.3);
+}
+
+.btn-success:hover {
+    background: var(--verde-escuro);
+    transform: translateY(-1px);
+}
+
+.btn-outline-success {
+    background: transparent;
+    color: var(--verde);
+    border-color: var(--verde);
+}
+
+.btn-outline-success:hover {
+    background: var(--verde);
+    color: var(--branco);
+}
+
+.btn-sm {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.875rem;
+}
+
+/* ---------- Informações de contato ---------- */
+.contact-card strong { color: var(--verde-escuro); }
+
+.contact-card .btn-outline-success {
+    margin-bottom: 0.4rem;
+}
+
+/* ---------- Mapa ---------- */
+.ratio {
+    position: relative;
+    width: 100%;
+    border-radius: var(--raio);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    border: 1px solid var(--borda);
+}
+
+.ratio-16x9 { aspect-ratio: 16 / 9; }
+
+.ratio > iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ---------- Rodapé ---------- */
+.footer {
+    margin-top: 3rem;
+    background: #212b26;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+.footer__content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+}
+
+.footer__copy { margin: 0; }
+
+.footer__nav {
+    display: flex;
+    gap: 1.25rem;
+}
+
+.footer__link {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer__link:hover {
+    color: var(--branco);
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+.footer__content {
+    flex-direction: column;
+    text-align: center;
+}
+}
