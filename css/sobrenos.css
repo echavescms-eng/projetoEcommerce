@@ -1,0 +1,178 @@
+:root {
+  --color-green: #0d2319;
+  --color-green-dark: #0d2319;
+  --color-text: #333;
+  --color-muted: #666;
+  --color-background: #f7f9f7;
+  --color-white: #fff;
+  --shadow: 0 8px 24px rgb(0 0 0 / 9%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.about-hero {
+  min-height: 420px;
+  padding: 40px 20px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: white;
+
+  background-color: #444; /* deve aparecer cinza se o CSS estiver aplicado */
+  background-image: url("../assets/imagens/fundoo.jpg");  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.about-hero-text {
+  position: relative;
+  z-index: 1;
+}
+
+.about-hero h1 {
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: clamp(40px, 6vw, 64px);
+}
+
+.about-hero p {
+  margin: 0;
+  color: #fff;
+  font-size: 19px;
+}
+
+.about-container,
+.values-section,
+.team-section {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 4rem auto;
+}
+
+.about-story {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 3rem;
+}
+
+.about-store-image {
+  text-align: center;
+}
+
+.about-store-image img {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  max-height: 400px;
+  margin: 0 auto;
+  object-fit: cover;
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.about-story-text h2,
+.values-section > h2,
+.team-section > h2 {
+  margin: 0 0 1.5rem;
+  color: var(--color-green);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.about-story-text p {
+  color: var(--color-muted);
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.values-section > h2,
+.team-section > h2 {
+  text-align: center;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.value-card {
+  padding: 1.75rem;
+  background: var(--color-white);
+  border: 1px solid #e4e9e5;
+  border-radius: 0.9rem;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 5%);
+  text-align: center;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.value-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.value-card h3 {
+  margin: 0 0 0.75rem;
+  color: var(--color-green-dark);
+  font-size: 1.25rem;
+}
+
+.value-card p {
+  margin: 0;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  text-align: center;
+}
+
+.team-member img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+}
+
+.team-member h3 {
+  margin: 1rem 0 0.35rem;
+  color: var(--color-text);
+  font-size: 1.2rem;
+}
+
+.team-member p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+@media (max-width: 760px) {
+  .about-story {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .values-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .about-hero {
+    padding: 3.5rem 1rem;
+  }
+  .values-grid,
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-container,
+  .values-section,
+  .team-section {
+    margin: 3rem auto;
+  }
+}
