@@ -56,6 +56,16 @@ document.addEventListener("DOMContentLoaded", () => {
       .trim();
   }
 
+    // Cotação aproximada do dólar. Ajuste para o valor atual.
+  const COTACAO_DOLAR = 5.5;
+
+  function formatarReal(valorEmDolar) {
+    return (valorEmDolar * COTACAO_DOLAR).toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL"
+    });
+  }
+
   // ---------- Tags de filtro ----------
 
   function criarBotaoTag(texto, categoria) {
@@ -120,7 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ---------- Lista de produtos ----------
+  // ---------- Lista de produtos 1 ----------
 
   function exibirProdutos(termo = "") {
     const busca = normalizar(termo);
@@ -169,15 +179,30 @@ document.addEventListener("DOMContentLoaded", () => {
       const descricao = document.createElement("p");
       descricao.textContent = produto.description;
 
-      const preco = document.createElement("p");
-      preco.className = "produto-preco";
-      preco.textContent = `US$ ${produto.price.toFixed(2)}`;
+      // Trocar o preço pelo real brasileiro e adiciona o botão de comprar
 
-      info.append(titulo, categoria, descricao, preco);
+            const preco = document.createElement("p");
+      preco.className = "produto-preco";
+      preco.textContent = formatarReal(produto.price);
+
+      const botaoComprar = document.createElement("button");
+      botaoComprar.type = "button";
+      botaoComprar.className = "btn-comprar";
+      botaoComprar.textContent = "Comprar";
+      botaoComprar.addEventListener("click", () => {
+        adicionarAoCarrinho(produto);
+
+        botaoComprar.textContent = "Adicionado ✓";
+        setTimeout(() => (botaoComprar.textContent = "Comprar"), 1200);
+      });
+
+      info.append(titulo, categoria, descricao, preco, botaoComprar);
       card.append(imagem, info);
       container.appendChild(card);
     });
   }
+
+    // ---------- Lista de produtos 2 ----------
 
   async function carregarProdutos() {
     container.textContent = "Carregando produtos...";

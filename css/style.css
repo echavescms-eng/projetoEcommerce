@@ -104,6 +104,30 @@ body {
   gap: 24px;
 }
 
+/* Cor do botão de comprar e preço do produto */
+.produto-preco {
+  color: #6b7280;   
+  font-size: 1.1rem;
+  padding-left: 50px;
+  font-weight: 700;
+}
+
+.btn-comprar {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #212529;   /* cor principal do seu site */
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, transform .1s;
+}
+
+.btn-comprar:hover  { background: #15803d; }
+.btn-comprar:active { transform: scale(.97); }
+
 /* Cards estáticos do HTML */
 .produto-card,
 .product-card {
