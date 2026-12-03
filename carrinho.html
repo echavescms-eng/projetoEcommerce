@@ -15,13 +15,14 @@
         <link rel="stylesheet" href="css/filtropesquisa.css">
         <link rel="stylesheet" href="css/beneficios.css">
         <link rel="stylesheet" href="css/contato.css">
+        <link rel="stylesheet" href="css/carrinho.css">
     </head>
     
     <body>
         <!------------------------------- Cabeçalho do site ------------------------------->
         <header class="header">
             <div class="site-container header__content">
-            <a class="header__logo" href="#">Bizu Express</a>
+            <img src="assets/imagens/logo.png" alt="Logo da empresa">
                 
             <button class="header__toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuNav">☰</button>
                 
@@ -29,31 +30,64 @@
                 <a class="header__link" href="index.html">Início</a>
                 <a class="header__link" href="sobrenos.html">Sobre Nós</a>
                 <a class="header__link" href="contato.html">Contato</a>
-                <a class="header__link header__link--active" href="#">🛒</a>
+                <a class="header_link header_link--active" href="#">🛒</a>
             </nav>
         </div>
     </header>
 
 
+<main class="site-container carrinho">
+    <h1>Meu carrinho</h1>
+
+    <div class="carrinho__layout">
+        <section class="carrinho__itens" id="carrinho-itens" aria-label="Itens do carrinho"></section>
+
+        <aside class="carrinho__resumo" aria-label="Resumo do pedido">
+            <h2>Resumo do pedido</h2>
+
+            <div class="resumo__linha">
+                <span>Produtos (<span id="resumo-qtd">0</span>)</span>
+                <span id="resumo-subtotal">R$ 0,00</span>
+            </div>
+
+            <div class="resumo__linha">
+                <span>Frete</span>
+                <span id="resumo-frete">Grátis</span>
+            </div>
+
+            <div class="resumo_linha resumo_linha--total">
+                <span>Total</span>
+                <span id="resumo-total">R$ 0,00</span>
+            </div>
+
+            <small class="resumo__pix">ou <strong id="resumo-pix">R$ 0,00</strong> no Pix (5% OFF)</small>
+
+            <button type="button" class="btn-finalizar" id="btn-finalizar">Finalizar compra</button>
+            <button type="button" class="btn-limpar" id="btn-limpar">Esvaziar carrinho</button>
+        </aside>
+    </div>
+</main>
 
 
+<!------------------------------- Rodapé do site ------------------------------->
+<footer class="footer">
+    <nav class="footer__links" aria-label="Links do rodapé">
+        <a href="/trabalhe-conosco">Trabalhe conosco</a>
+        <a href="/termos">Termos e condições</a>
+        <a href="/promocoes">Promoções</a>
+        <a href="/privacidade">Como cuidamos da sua privacidade</a>
+        <a href="/acessibilidade">Acessibilidade</a>
+        <a href="/contato">Contato</a>
+        <a href="/seguranca">Informações sobre segurança</a>
+        <a href="/afiliados">Programa de afiliados</a>
+    </nav>
 
-    <!------------------------------- Rodapé do site ------------------------------->
-        <footer class="footer">
-        <div class="site-container footer__content">
-            <p class="footer__copy">
-            &copy; 2026 Bizu Express. Todos os direitos reservados.
-            Se mexer no código está sujeito a paulada.
-        </p>
-            <nav class="footer__nav" aria-label="Links do rodapé">
-            <a class="footer__link" href="#">Termos de uso</a>
-            <a class="footer__link" href="#">Privacidade</a>
-            <a class="footer__link" href="#">Suporte</a>
-            </nav>
-        </div>
+    <div class="footer__legal">
+        <p>Copyright © 2026 Bizu Express. Todos os direitos reservados.</p>
+
+    </div>
 </footer>
 
 <script src="js/carrinho.js"></script>
-<script src="js/script.js"></script>
-    </body>
+</body>
 </html>
