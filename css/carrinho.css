@@ -1,0 +1,214 @@
+.carrinho {
+  min-height: 260px;
+  padding-top: 24px;
+  padding-bottom: 40px;
+  color: #1d2b27;
+}
+
+.carrinho h1 {
+  color: #172923;
+}
+
+.carrinho__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 32px;
+  align-items: start;
+}
+.carrinho__resumo {
+  text-align: center;
+  padding: 20px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 3px 14px rgb(0 0 0 / 10%);
+}
+.carrinho__itens{
+  text-align: center;
+  padding-left: 30px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 3px 14px rgb(0 0 0 / 10%);
+}
+
+.carrinho__resumo h2 {
+  margin-top: 0;
+  color: #172923;
+}
+
+.resumo__linha,
+.resumo_linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 14px 0;
+  font-size: 16px;
+}
+
+.resumo_linha--total {
+  padding-top: 14px;
+  border-top: 1px solid #d8dfdb;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.resumo__pix {
+  display: block;
+  margin: 18px 0;
+}
+
+.btn-finalizar,
+.btn-limpar {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-finalizar {
+  color: #fff;
+  background: #e99b18;
+}
+
+.btn-finalizar:hover {
+  background: #c87d08;
+}
+
+.btn-limpar {
+  color: #fff;
+  background: #26342f;
+}
+
+.btn-limpar:hover {
+  background: #3a4b44;
+}
+
+@media (max-width: 700px) {
+  .carrinho__layout {
+    grid-template-columns: 1fr;
+  }
+}
+/* Controles de quantidade */
+.item__qtd {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 5px;
+  border: 1px solid #d8dfdb;
+  border-radius: 8px;
+  background: #f4f7f5;
+}
+
+.item__qtd button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  background: #26342f;
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.item__qtd button:hover {
+  background: #3a4b44;
+  transform: scale(1.05);
+}
+
+.item__qtd span {
+  min-width: 22px;
+  color: #1d2b27;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Botão de remover */
+.item__remover {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: 12px;
+  border: 1px solid #e7b7b3;
+  border-radius: 8px;
+  color: #a83228;
+  background: #fff5f4;
+  font-size: 18px;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.item__remover:hover {
+  color: #fff;
+  background: #b9382e;
+  transform: scale(1.05);
+}
+
+/* Destaque ao navegar pelo teclado */
+.item__qtd button:focus-visible,
+.item__remover:focus-visible {
+  outline: 3px solid #e99b18;
+  outline-offset: 3px;
+}
+.item {
+  display: grid;
+  grid-template-columns: 120px minmax(150px, 1fr) auto auto 40px;
+  grid-template-areas: "imagem info quantidade total remover";
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.item > img {
+  grid-area: imagem;
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.item__info {
+  grid-area: info;
+  min-width: 0;
+}
+
+.item__qtd {
+  grid-area: quantidade;
+  margin: 0;
+}
+
+.item__total {
+  grid-area: total;
+  white-space: nowrap;
+}
+
+.item__remover {
+  grid-area: remover;
+  margin-left: 0;
+}
+
+@media (max-width: 700px) {
+  .item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "imagem info"
+      "quantidade total"
+      "remover remover";
+    gap: 16px;
+  }
+
+  .item > img {
+    width: 100%;
+    max-height: 160px;
+  }
+
+  .item__remover {
+    justify-self: end;
+  }
+}
