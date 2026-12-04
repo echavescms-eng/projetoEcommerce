@@ -1,0 +1,212 @@
+/* ------------------------------- Modal de produto e pagamento ------------------------------- */
+
+.modal {
+  --modal-texto: #1f2933;
+  --modal-suave: #6b7280;
+  --modal-borda: #e5e7eb;
+  --modal-verde: #198754;
+  --modal-verde-hover: #146c43;
+  --modal-azul: #0d6efd;
+  --modal-azul-hover: #0b5ed7;
+  --modal-cinza: #6c757d;
+  --modal-cinza-hover: #5c636a;
+
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.55);
+  animation: modal-fade 0.2s ease;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+body.modal-aberto {
+  overflow: hidden;
+}
+
+.modal__dialog {
+  width: 100%;
+  max-width: 500px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  animation: modal-subir 0.25s ease;
+}
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--modal-borda);
+}
+
+.modal__titulo {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--modal-texto);
+}
+
+.modal__fechar {
+  padding: 4px 8px;
+  font-size: 1.2rem;
+  color: var(--modal-suave);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.modal__fechar:hover {
+  color: var(--modal-texto);
+}
+
+.modal__body {
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.modal__img {
+  display: block;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 16px;
+  object-fit: contain;
+}
+
+.modal__img[hidden] {
+  display: none;
+}
+
+.modal__nome {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--modal-texto);
+}
+
+.modal__preco {
+  margin: 0 0 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--modal-verde);
+}
+
+.modal__pergunta {
+  margin: 0;
+  color: var(--modal-suave);
+}
+
+.modal__qr {
+  margin-top: 20px;
+}
+
+.modal__qr-titulo {
+  margin: 0 0 10px;
+  font-weight: 700;
+  color: var(--modal-texto);
+}
+
+.modal__qr-codigo {
+  display: inline-block;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid var(--modal-borda);
+  border-radius: 6px;
+}
+
+.modal__qr-codigo img,
+.modal__qr-codigo canvas {
+  display: block;
+}
+
+.modal__qr-texto {
+  margin: 10px 0 4px;
+  font-size: 0.85rem;
+  color: var(--modal-suave);
+}
+
+.modal__qr-pedido {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--modal-texto);
+}
+
+.modal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--modal-borda);
+}
+
+.modal__btn {
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.modal__btn[hidden] {
+  display: none;
+}
+
+.modal__btn--cinza { background: var(--modal-cinza); }
+.modal__btn--cinza:hover { background: var(--modal-cinza-hover); }
+.modal__btn--azul { background: var(--modal-azul); }
+.modal__btn--azul:hover { background: var(--modal-azul-hover); }
+.modal__btn--verde { background: var(--modal-verde); }
+.modal__btn--verde:hover { background: var(--modal-verde-hover); }
+
+/* Aviso "adicionado ao carrinho" */
+.modal-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 1100;
+  max-width: calc(100% - 32px);
+  padding: 12px 20px;
+  color: #fff;
+  background: #1f2933;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 20px);
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.modal-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-subir {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Celulares: botões ocupam a largura toda */
+@media (max-width: 480px) {
+  .modal__btn {
+    flex: 1 1 100%;
+  }
+}

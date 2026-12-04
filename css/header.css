@@ -11,7 +11,12 @@
     position: relative;
     padding-right: 20px;
 }
-
+.header__content img {
+    height: 85px;
+    width: auto;
+    margin-right: 8px;
+    padding-bottom: 10px;
+}
 .header__logo {
     color: #fff;
     font-size: 1.25rem;
