@@ -1,0 +1,205 @@
+/* ------------------------------- Tela de login ------------------------------- */
+
+/* Ajuste estas cores para combinar com a identidade da Bizu Express */
+.login {
+    --login-primaria: #212b26;
+    --login-primaria-hover: #15803d;
+    --login-texto: #212b26;
+    --login-texto-suave: #6b7280;
+    --login-borda: #d1d5db;
+    --login-fundo: #f5f5f5;
+    --login-card: #ffffff;
+    --login-erro: #d32f2f;
+    --login-sucesso: #2e7d32;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 200px); /* deixa espaço para header e footer */
+    padding: 48px 16px;
+    background: var(--login-fundo);
+}
+
+.login__card {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 32px;
+    background: var(--login-card);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.login__title {
+    margin: 0 0 8px;
+    font-size: 1.6rem;
+    color: var(--login-texto);
+    text-align: center;
+}
+
+.login__subtitle {
+    margin: 0 0 28px;
+    font-size: 0.95rem;
+    color: var(--login-texto-suave);
+    text-align: center;
+}
+
+.login__form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.login__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.login__label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--login-texto);
+}
+
+.login__input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1rem;
+    color: var(--login-texto);
+    border: 1px solid var(--login-borda);
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login__input:focus {
+    outline: none;
+    border-color: var(--login-primaria);
+    box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.2);
+}
+
+.login__input--invalido {
+    border-color: var(--login-erro);
+}
+
+/* Campo de senha com botão de mostrar/ocultar */
+.login__password {
+    position: relative;
+}
+
+.login__password .login__input {
+    padding-right: 48px;
+}
+
+.login__toggle-senha {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    padding: 6px;
+    font-size: 1.1rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    opacity: 0.6;
+}
+
+.login__toggle-senha:hover,
+.login__toggle-senha[aria-pressed="true"] {
+    opacity: 1;
+}
+
+.login__error {
+    min-height: 1em;
+    font-size: 0.8rem;
+    color: var(--login-erro);
+}
+
+.login__options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.login__remember {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--login-texto);
+    cursor: pointer;
+}
+
+.login__link {
+    color: var(--login-primaria);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login__link:hover {
+    text-decoration: underline;
+}
+
+.login__submit {
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--login-primaria);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.login__submit:hover {
+    background: var(--login-primaria-hover);
+}
+
+.login__submit:active {
+    transform: scale(0.98);
+}
+
+.login__submit:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.login__feedback {
+    min-height: 1.2em;
+    margin: 0;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.login__feedback--erro {
+    color: var(--login-erro);
+}
+
+.login__feedback--sucesso {
+    color: var(--login-sucesso);
+}
+
+.login__signup {
+    margin: 24px 0 0;
+    font-size: 0.9rem;
+    color: var(--login-texto-suave);
+    text-align: center;
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+    .login {
+        padding: 24px 16px;
+    }
+
+    .login__card {
+        padding: 28px 20px;
+    }
+
+    .login__title {
+        font-size: 1.35rem;
+    }
+}

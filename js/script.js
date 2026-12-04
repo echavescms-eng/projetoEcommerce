@@ -82,24 +82,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Adiciona o produto ao localStorage, que é compartilhado com carrinho.html.
-  function adicionarAoCarrinho(produto) {
-    const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
-    const existente = carrinho.find((item) => item.id === produto.id);
-
-    if (existente) {
-      existente.quantidade += 1;
-    } else {
-      carrinho.push({
-        id: produto.id,
-        title: produto.title,
-        thumbnail: produto.thumbnail,
-        preco: Number((produto.price * COTACAO_DOLAR).toFixed(2)),
-        quantidade: 1
-      });
-    }
-
-    localStorage.setItem("carrinho", JSON.stringify(carrinho));
+  // Converte o preço da API (em dólar) para real, com 2 casas decimais.
+  function precoEmReal(produto) {
+    return Number((produto.price * COTACAO_DOLAR).toFixed(2));
   }
 
   function criarBotaoTag(texto, categoria) {
@@ -198,20 +183,22 @@ document.addEventListener("DOMContentLoaded", () => {
       descricoesPt[produto.id] || produto.description;
       const preco = document.createElement("p");
       preco.className = "produto-preco";
-      preco.textContent = formatarReal(produto.price * COTACAO_DOLAR);
+      preco.textContent = formatarReal(precoEmReal(produto));
 
       const botaoComprar = document.createElement("button");
       botaoComprar.type = "button";
       botaoComprar.className = "btn-comprar";
       botaoComprar.textContent = "Comprar";
 
+      // ALTERADO: em vez de adicionar direto ao carrinho, abre o modal
+      // (Continuar comprando / Adicionar ao carrinho / Finalizar compra com QR Code).
       botaoComprar.addEventListener("click", () => {
-        adicionarAoCarrinho(produto);
-
-        botaoComprar.textContent = "Adicionado ✓";
-        setTimeout(() => {
-          botaoComprar.textContent = "Comprar";
-        }, 1200);
+        BizuModal.abrirProduto({
+          id: produto.id,
+          title: produto.title,
+          thumbnail: produto.thumbnail,
+          preco: precoEmReal(produto)
+        });
       });
 
       info.append(titulo, categoria, descricao, preco, botaoComprar);

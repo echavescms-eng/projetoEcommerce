@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem("carrinho", JSON.stringify(carrinho));
   }
 
-  function atualizarResumo(carrinho) {
+  function calcularTotais(carrinho) {
     const quantidade = carrinho.reduce(
       (soma, item) => soma + item.quantidade,
       0
@@ -35,11 +35,16 @@ document.addEventListener("DOMContentLoaded", () => {
       (soma, item) => soma + item.preco * item.quantidade,
       0
     );
+    return { quantidade, subtotal, pix: subtotal * 0.95 };
+  }
+
+  function atualizarResumo(carrinho) {
+    const { quantidade, subtotal, pix } = calcularTotais(carrinho);
 
     qtdEl.textContent = quantidade;
     subtotalEl.textContent = formatarReal(subtotal);
     totalEl.textContent = formatarReal(subtotal);
-    pixEl.textContent = formatarReal(subtotal * 0.95);
+    pixEl.textContent = formatarReal(pix);
   }
 
   function renderizar() {
@@ -155,12 +160,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (botaoFinalizar) {
     botaoFinalizar.addEventListener("click", () => {
-      if (lerCarrinho().length === 0) {
+      const carrinho = lerCarrinho();
+
+      if (carrinho.length === 0) {
         alert("Seu carrinho está vazio.");
         return;
       }
 
-      alert("Compra finalizada! Aqui entraria a integração de pagamento.");
+      const { quantidade, pix } = calcularTotais(carrinho);
+
+      // Abre o modal com o QR Code (valor com o desconto do Pix).
+      // Ao clicar em "Já paguei", o carrinho é esvaziado e a tela atualizada.
+      if (window.BizuModal) {
+        window.BizuModal.abrirPagamento({
+          total: pix,
+          quantidade,
+          aoConcluir: renderizar
+        });
+      } else {
+        alert("Compra finalizada! (modal.js não foi carregado)");
+      }
     });
   }
 

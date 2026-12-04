@@ -13,6 +13,7 @@
         <link rel="stylesheet" href="css/filtropesquisa.css">
         <link rel="stylesheet" href="css/beneficios.css">
         <link rel="stylesheet" href="css/contato.css">
+        <link rel="stylesheet" href="css/modal.css">
     </head>
     
     <body>
@@ -28,6 +29,7 @@
                 <a class="header__link" href="sobrenos.html">Sobre Nós</a>
                 <a class="header__link" href="contato.html">Contato</a>
                 <a class="header__link" href="carrinho.html">🛒</a>
+                <a class="header__link" href="login.html">Login</a>
             </nav>
         </div>
     </header>
@@ -104,7 +106,7 @@
                     <h3>Encontre tudo em um só lugar</h3>
                     
                     <form id="form-busca">
-                        <input type="search"id="input-busca"class="campo-busca"placeholder="O que você está procurando hoje?"aria-label="Buscar produtos">
+                        <input type="search" id="input-busca" class="campo-busca" placeholder="O que você está procurando hoje?" aria-label="Buscar produtos">
                         <button type="submit">Buscar</button>
                     </form>
                     
@@ -112,9 +114,9 @@
                     <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
                 </section>
                 
-                    <h2>Produtos</h2>
-                    <div class="lista-produtos" id="lista-produtos"></div>
-                    
+                <h2>Produtos</h2>
+                <div class="lista-produtos" id="lista-produtos"></div>
+            </div>
         </div>
     </section>
 
@@ -139,6 +141,8 @@
     </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/modal.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>
