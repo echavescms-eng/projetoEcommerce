@@ -35,12 +35,29 @@ Para desenvolver com atualização automática da página, abra a pasta no Visua
 ```text
 petshop-ecommerce/
 ├── index.html
+├── carrinho.html
+├── contato.html
+├── login.html
+├── sobrenos.html
 ├── css/
 │   └── style.css
 │   └── header.css
 │   └── footer.css
+│   └── beneficios.css
+│   └── carrinho.css
+│   └── carrosselformulario.css
+│   └── contato.css
+│   └── filtropesquisa.css
+│   └── login.css
+│   └── modal.css
+│   └── sobrenos.css
 ├── js/
 │   └── script.js
+│   └── carrinho.js
+│   └── contato.js
+│   └── login.js
+│   └── modal.js
+│   └── sobrenos.js
 └── assets/
     └── imagens/
 ```
