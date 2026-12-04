@@ -1,6 +1,6 @@
 // ------------------------------- Modal de produto e pagamento -------------------------------
 // Site de demonstração: o QR Code é apenas ilustrativo e não realiza cobrança real.
-// Depende da biblioteca qrcode.js (carregada antes deste arquivo).
+// O QR Code é gerado pela API pública api.qrserver.com (precisa de internet).
 
 (function () {
   let overlay, toast, ultimoFoco, produtoAtual, aoConcluir;
@@ -119,20 +119,22 @@
   }
 
   function gerarQR(texto) {
-    const container = el(".modal__qr-codigo");
-    container.replaceChildren();
+  const container = el(".modal__qr-codigo");
+  container.replaceChildren();
 
-    if (window.QRCode) {
-      new QRCode(container, {
-        text: texto,
-        width: 180,
-        height: 180,
-        correctLevel: QRCode.CorrectLevel.M
-      });
-    } else {
-      container.textContent = "Não foi possível carregar o QR Code.";
-    }
-  }
+  const img = document.createElement("img");
+  img.alt = "QR Code do pedido";
+  img.width = 180;
+  img.height = 180;
+  img.src =
+    "https://api.qrserver.com/v1/create-qr-code/" +
+    `?size=180x180&margin=8&data=${encodeURIComponent(texto)}`;
+  img.onerror = () => {
+    container.textContent = "Não foi possível gerar o QR Code.";
+  };
+
+  container.appendChild(img);
+}
 
   function mostrarQR(valor) {
     const pedido = Math.floor(100000 + Math.random() * 900000);
